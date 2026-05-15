@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The WIMB Archive — Home</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<style>
+  html, body { margin: 0; background: var(--wimb-bg-0); }
+  body { font-family: var(--wimb-font-sans); }
+  * { box-sizing: border-box; }
+
+  @media (max-width: 1280px) { :root { --wimb-gutter: 80px; } }
+  @media (max-width: 900px)  { :root { --wimb-gutter: 32px; } }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="components/Chrome.jsx"></script>
+  <script type="text/babel" src="components/Content.jsx"></script>
+  <script type="text/babel" src="components/HomeWithPlayer.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "atmosphere": "quiet",
+      "accent": "clay",
+      "chartMode": "numerals"
+    }/*EDITMODE-END*/;
+
+    // Custom accent swatch row — TweakColor doesn't fit because we want
+    // to store a short key ("clay") rather than a hex, so the page can
+    // resolve a multi-color palette per option.
+    function AccentSwatches({ value, options, onChange }) {
+      return (
+        <div style={{
+          display: "flex", gap: 8, flexWrap: "wrap",
+          paddingLeft: 2, paddingRight: 2,
+        }}>
+          {options.map((o) => {
+            const on = o.key === value;
+            return (
+              <button
+                key={o.key}
+                type="button"
+                onClick={() => onChange(o.key)}
+                aria-pressed={on}
+                title={o.key}
+                style={{
+                  flex: "1 1 0", minWidth: 48, height: 40,
+                  background: o.color,
+                  border: on
+                    ? "2px solid rgba(255,255,255,0.95)"
+                    : "1px solid rgba(255,255,255,0.18)",
+                  borderRadius: 6,
+                  cursor: "pointer",
+                  padding: 0,
+                  position: "relative",
+                  outlineOffset: 2,
+                  boxShadow: on ? "0 0 0 1px rgba(0,0,0,0.4)" : "none",
+                  transition: "border-color 120ms ease, transform 120ms ease",
+                  transform: on ? "scale(1.02)" : "scale(1)",
+                }}
+              />
+            );
+          })}
+        </div>
+      );
+    }
+
+    function App() {
+      const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+      // Link out to the album page when the user clicks an album card.
+      const go = (where) => {
+        if (where === "album")    window.location.href = "Album page with player.html";
+        else if (where === "albums")   window.location.href = "Albums browse page.html";
+        else if (where === "curators") window.location.href = "#";
+        else if (where === "curator")  window.location.href = "#";
+        else if (where === "canon")    window.location.href = "Canon page redesigns.html";
+      };
+
+      return (
+        <div data-screen-label="Home · with player DNA">
+          <HomeWithPlayer go={go} tweaks={t} />
+
+          <TweaksPanel title="Tweaks">
+            <TweakSection
+              title="Atmosphere"
+              subtitle="How loudly the drifting records sit behind the hero."
+            >
+              <TweakRadio
+                value={t.atmosphere}
+                onChange={(v) => setTweak("atmosphere", v)}
+                options={["off", "quiet", "subtle", "loud"]}
+              />
+            </TweakSection>
+
+            <TweakSection
+              title="Accent"
+              subtitle="Tints both the drifters and the clay accent throughout."
+            >
+              <AccentSwatches
+                value={t.accent}
+                onChange={(v) => setTweak("accent", v)}
+                options={[
+                  { key: "clay",  color: "#7A6E62" },
+                  { key: "ember", color: "#A53C3C" },
+                  { key: "cool",  color: "#3E5E94" },
+                  { key: "mono",  color: "#5A5550" },
+                ]}
+              />
+            </TweakSection>
+
+            <TweakSection
+              title="Top three"
+              subtitle="How the chart-topping records present themselves."
+            >
+              <TweakRadio
+                value={t.chartMode}
+                onChange={(v) => setTweak("chartMode", v)}
+                options={["numerals", "tilted", "vinyl peek"]}
+              />
+            </TweakSection>
+          </TweaksPanel>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

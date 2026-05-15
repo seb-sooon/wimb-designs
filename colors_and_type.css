@@ -1,0 +1,217 @@
+/* ============================================================
+   WIMB Archive — Foundations
+   Color + type system extracted from the Figma source.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Fonts
+   - Suisse Int'l (user-provided) is the body face — Regular
+     + Semibold cuts ship in /fonts.
+   - Suez One (Google Fonts) is the display/logo face — used
+     exclusively for the wordmark "The WIMB Archive".
+   ------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Suisse Int'l";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/SuisseIntl-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Suisse Int'l";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/SuisseIntl-Semibold.woff2") format("woff2");
+}
+
+/* Allow `font-weight: 700` callers (used liberally in the
+   Figma source) to map to the Semibold cut without surprises. */
+@font-face {
+  font-family: "Suisse Int'l";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/SuisseIntl-Semibold.woff2") format("woff2");
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Suez+One&display=swap");
+
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root {
+  /* --- Base palette ---------------------------------------- */
+  /* Backgrounds — descend through layered rooms of black. */
+  --wimb-bg-0:    rgb(13, 13, 13);   /* page / deepest body */
+  --wimb-bg-1:    rgb(20, 20, 20);   /* header, footer, section panels */
+  --wimb-bg-2:    rgb(28, 28, 28);   /* cards & inset blocks */
+  --wimb-bg-rail: rgb(28, 28, 28);   /* search / utility bar */
+
+  /* Hairlines — the entire UI is built on 1px lines. */
+  --wimb-line:        rgb(42, 42, 42);
+  --wimb-line-strong: rgb(60, 60, 60);
+
+  /* Foreground / text — warm-gray scale ranging from
+     cream-paper to deep clay. */
+  --wimb-fg-0: rgb(240, 236, 228);   /* cream — record titles, hero label */
+  --wimb-fg-1: rgb(218, 218, 218);   /* high-emphasis section heads */
+  --wimb-fg-2: rgb(165, 164, 163);   /* body copy, secondary meta */
+  --wimb-fg-3: rgb(90,  85,  80);    /* dim — disclaimers, ghost lists */
+  --wimb-fg-4: rgb(122, 110, 98);    /* clay — vinyl/iconography accent */
+
+  /* Shadow stack — used on "vinyl tilted out of sleeve" card. */
+  --wimb-shadow-vinyl:
+      5px   7px  19px 0 rgba(5,5,5,0.10),
+      22px  27px 35px 0 rgba(5,5,5,0.09),
+      49px  61px 47px 0 rgba(5,5,5,0.05),
+      87px 108px 56px 0 rgba(5,5,5,0.01),
+     136px 169px 61px 0 rgba(5,5,5,0.00);
+
+  /* Hero protection gradient (over photography). */
+  --wimb-hero-gradient: linear-gradient(rgba(0,0,0,0.68) 0%, rgb(13,13,13) 100%);
+
+  /* --- Radii ---------------------------------------------- */
+  --wimb-radius-xs: 3px;     /* album covers, image thumbs */
+  --wimb-radius-sm: 5px;     /* component frames */
+  --wimb-radius-md: 6px;     /* buttons, video thumb, search bar */
+  --wimb-radius-lg: 10px;    /* episode hero card */
+  --wimb-radius-pill: 9999px;
+
+  /* --- Spacing (8-pt base, with 4-pt half-step) ------------ */
+  --wimb-space-1:  4px;
+  --wimb-space-2:  8px;
+  --wimb-space-3:  12px;
+  --wimb-space-4:  16px;
+  --wimb-space-5:  24px;
+  --wimb-space-6:  32px;
+  --wimb-space-7:  48px;
+  --wimb-space-8:  64px;
+  --wimb-space-9:  96px;
+  --wimb-gutter:   270px;    /* page horizontal margin at 1440 */
+
+  /* --- Type families -------------------------------------- */
+  --wimb-font-sans: "Suisse Int'l", "Suisse Neue", "Inter",
+                    -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+                    Arial, sans-serif;
+  --wimb-font-display: "Suez One", "Suisse Int'l", Georgia, serif;
+  --wimb-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* --- Type scale (px lockstep with Figma) ---------------- */
+  --wimb-fs-hero:    88px;   /* h1 — landing claim */
+  --wimb-fs-display: 32px;   /* h2 — sub-claim, long-form */
+  --wimb-fs-section: 22px;   /* h3 — "Random episode", names */
+  --wimb-fs-display-logo: 20px; /* wordmark */
+  --wimb-fs-body:    16px;   /* p, links, button labels */
+  --wimb-fs-meta:    12px;   /* labels, captions, year, count */
+
+  /* --- Line heights --------------------------------------- */
+  --wimb-lh-hero:    80px;
+  --wimb-lh-display: 40px;
+  --wimb-lh-section: 24px;
+  --wimb-lh-body:    24px;
+  --wimb-lh-meta:    16px;
+
+  /* --- Tracking ------------------------------------------- */
+  --wimb-tracking-tight:   -0.020em;  /* hero & display copy */
+  --wimb-tracking-snug:    -0.010em;  /* body, labels */
+  --wimb-tracking-section:  0.040px;  /* section heads */
+}
+
+/* ============================================================
+   Semantic / element defaults
+   Use these on real markup, not the raw tokens above.
+   ============================================================ */
+html, body {
+  background: var(--wimb-bg-0);
+  color: var(--wimb-fg-2);
+  font-family: var(--wimb-font-sans);
+  font-size: var(--wimb-fs-body);
+  line-height: var(--wimb-lh-body);
+  letter-spacing: var(--wimb-tracking-snug);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .wimb-h1 {
+  font-family: var(--wimb-font-sans);
+  font-weight: 400;
+  font-size: var(--wimb-fs-hero);
+  line-height: var(--wimb-lh-hero);
+  letter-spacing: var(--wimb-tracking-tight);
+  color: var(--wimb-fg-1);
+  margin: 0;
+}
+
+h2, .wimb-h2 {
+  font-family: var(--wimb-font-sans);
+  font-weight: 400;
+  font-size: var(--wimb-fs-display);
+  line-height: var(--wimb-lh-display);
+  letter-spacing: var(--wimb-tracking-tight);
+  color: var(--wimb-fg-2);
+  margin: 0;
+}
+
+h3, .wimb-h3 {
+  font-family: var(--wimb-font-sans);
+  font-weight: 700;
+  font-size: var(--wimb-fs-section);
+  line-height: var(--wimb-lh-section);
+  letter-spacing: var(--wimb-tracking-section);
+  color: var(--wimb-fg-1);
+  margin: 0;
+}
+
+p, .wimb-p {
+  font-family: var(--wimb-font-sans);
+  font-size: var(--wimb-fs-body);
+  line-height: var(--wimb-lh-body);
+  letter-spacing: var(--wimb-tracking-snug);
+  color: var(--wimb-fg-2);
+  margin: 0;
+}
+
+small, .wimb-meta {
+  font-family: var(--wimb-font-sans);
+  font-size: var(--wimb-fs-meta);
+  line-height: var(--wimb-lh-meta);
+  letter-spacing: var(--wimb-tracking-snug);
+  color: var(--wimb-fg-2);
+}
+
+.wimb-eyebrow {
+  /* Used as the bold sub-section label e.g. "Records they picked" */
+  font-family: var(--wimb-font-sans);
+  font-weight: 700;
+  font-size: var(--wimb-fs-section);
+  line-height: var(--wimb-lh-section);
+  letter-spacing: var(--wimb-tracking-section);
+  color: var(--wimb-fg-1);
+}
+
+.wimb-wordmark {
+  font-family: var(--wimb-font-display);
+  font-weight: 400;
+  font-size: var(--wimb-fs-display-logo);
+  line-height: 1.2;
+  letter-spacing: var(--wimb-tracking-snug);
+  color: var(--wimb-fg-2);
+}
+
+code, kbd, samp {
+  font-family: var(--wimb-font-mono);
+  font-size: 0.92em;
+  color: var(--wimb-fg-1);
+}
+
+a {
+  color: var(--wimb-fg-0);
+  text-decoration: none;
+  transition: color 120ms ease, opacity 120ms ease;
+}
+a:hover { color: var(--wimb-fg-1); opacity: 0.85; }
+
+::selection { background: var(--wimb-fg-4); color: var(--wimb-fg-0); }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Album page — three redesigns</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<style>
+  html, body { margin: 0; background: #0a0a0a; }
+  body { font-family: var(--wimb-font-sans); }
+  * { box-sizing: border-box; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="components/Chrome.jsx"></script>
+  <script type="text/babel" src="components/Content.jsx"></script>
+  <script type="text/babel" src="components/AlbumV1.jsx"></script>
+  <script type="text/babel" src="components/AlbumV2.jsx"></script>
+  <script type="text/babel" src="components/AlbumV3.jsx"></script>
+
+  <script type="text/babel">
+    /* The three album-detail redesigns live as siblings in a design canvas.
+       Each artboard fixes the design at 1440 width so the gutter system
+       lands as the design system intended. */
+
+    /* Below 1280 the design-system collapses the gutter — we honor that. */
+    const gutterCSS = `
+      @media (max-width: 1280px) { :root { --wimb-gutter: 80px; } }
+      @media (max-width: 900px)  { :root { --wimb-gutter: 32px; } }
+    `;
+    const styleEl = document.createElement("style");
+    styleEl.textContent = gutterCSS;
+    document.head.appendChild(styleEl);
+
+    function App() {
+      return (
+        <DesignCanvas>
+          <DCSection id="album" title="Album detail page · 3 redesigns" subtitle="WIMB Archive · /album/654 · Abbey Road — same content, three different jobs-to-be-done">
+            <DCArtboard
+              id="v1"
+              label="V1 — Editorial · long-form pull quotes"
+              width={1440}
+              height={3000}
+            >
+              <AlbumV1 />
+            </DCArtboard>
+
+            <DCArtboard
+              id="v2"
+              label="V2 — Side-rail · Discogs-style ledger"
+              width={1440}
+              height={2400}
+            >
+              <AlbumV2 />
+            </DCArtboard>
+
+            <DCArtboard
+              id="v3"
+              label="V3 — Cinematic · blurred sleeve, big quote"
+              width={1440}
+              height={3400}
+            >
+              <AlbumV3 />
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

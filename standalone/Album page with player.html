@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Album page — with player</title>
+
+<!-- Resources referenced as strings in JS / JSX — lifted for the bundler. -->
+<meta name="ext-resource-dependency" content="../assets/images/album-abbey-road.png"   data-resource-id="albumCover" />
+<meta name="ext-resource-dependency" content="../assets/images/curator-portrait.png"   data-resource-id="curatorPortrait" />
+<meta name="ext-resource-dependency" content="../assets/images/youtube-thumbnail.jpg"  data-resource-id="youtubeThumb" />
+<meta name="ext-resource-dependency" content="../assets/icons/divider-mark.svg"        data-resource-id="dividerMark" />
+<meta name="ext-resource-dependency" content="../assets/brand/logo.svg"               data-resource-id="brandLogo" />
+
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  html, body { margin: 0; background: var(--wimb-bg-0); }
+  body { font-family: var(--wimb-font-sans); }
+  * { box-sizing: border-box; }
+
+  @media (max-width: 1280px) { :root { --wimb-gutter: 80px; } }
+  @media (max-width: 900px)  { :root { --wimb-gutter: 32px; } }
+</style>
+
+<!-- Splash thumbnail — shown while the bundle unpacks and as the no-JS fallback -->
+<template id="__bundler_thumbnail" data-bg-color="#0D0D0D">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <!-- Vinyl record glyph (the brand mark) -->
+    <g transform="translate(600 400)">
+      <circle r="220" fill="#1C1C1C" stroke="#7A6E62" stroke-width="2" />
+      <circle r="180" fill="none" stroke="#7A6E62" stroke-opacity="0.18" stroke-width="1" />
+      <circle r="140" fill="none" stroke="#7A6E62" stroke-opacity="0.18" stroke-width="1" />
+      <circle r="100" fill="none" stroke="#7A6E62" stroke-opacity="0.18" stroke-width="1" />
+      <circle r="64"  fill="#7A6E62" />
+      <circle r="10"  fill="#0D0D0D" />
+    </g>
+    <!-- Wordmark beneath -->
+    <text x="600" y="700" text-anchor="middle"
+          font-family="Georgia, serif" font-size="36"
+          fill="#F0ECE4" letter-spacing="-0.5">The WIMB Archive</text>
+  </svg>
+</template>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="Chrome.jsx"></script>
+  <script type="text/babel" src="Content.jsx"></script>
+  <script type="text/babel" src="AlbumPlayer.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      return (
+        <div data-screen-label="Album · with player">
+          <AlbumPlayer />
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
